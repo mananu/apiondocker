@@ -1,0 +1,32 @@
+@SampleApi_HostAddress = http://localhost:5221
+
+### List todos
+GET {{SampleApi_HostAddress}}/api/todos
+Accept: application/json
+
+### Create todo
+POST {{SampleApi_HostAddress}}/api/todos
+Content-Type: application/json
+
+{
+  "title": "Learn Docker"
+}
+
+###
+@todoId = 00000000-0000-0000-0000-000000000000
+
+### Get by id (replace @todoId)
+GET {{SampleApi_HostAddress}}/api/todos/{{todoId}}
+Accept: application/json
+
+### Update todo
+PUT {{SampleApi_HostAddress}}/api/todos/{{todoId}}
+Content-Type: application/json
+
+{
+  "title": "Learn Docker and .NET",
+  "isComplete": true
+}
+
+### Delete todo
+DELETE {{SampleApi_HostAddress}}/api/todos/{{todoId}}
